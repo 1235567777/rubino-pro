@@ -1,13 +1,18 @@
-# Rubino PRO starter
+# Rubino PRO — نسخه اولیه
 
-Persian RTL starter: responsive web dashboard, Telegram admin bot, SQLite/PostgreSQL-ready data layer, and a scheduled draft queue.
+پنل فارسی و واکنش‌گرا برای مدیریت اولیه یک صفحه، با FastAPI و SQLite.
 
-## Run
-1. Install Docker Desktop.
-2. Copy `.env.example` to `.env`; set strong `ADMIN_TOKEN` and `APP_SECRET`.
-3. Add `TELEGRAM_BOT_TOKEN` and your numeric Telegram ID to `TELEGRAM_ADMIN_IDS`.
-4. Run `docker compose up --build`.
-5. Open http://localhost:8000 and sign in with `ADMIN_TOKEN`.
+## اجرای محلی
+```bash
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
 
-## Integration safety
-Live Rubino publishing, comments, follower actions and analytics are intentionally not activated. Publicly available third-party client documentation describes methods for Rubino but does not establish an official supported API. Before enabling live operations, verify an authorized integration and its terms. Never send account passwords, OTP codes or session tokens to the bot.
+## امکانات موجود
+- داشبورد فارسی
+- ثبت، حذف و فهرست پیش‌نویس پست‌ها
+- ثبت زمان دلخواه برای پست (فعلاً ذخیره داخلی، نه انتشار خودکار)
+- تنظیم نام صفحه
+
+## محدودیت اتصال
+انتشار واقعی در روبینو، دریافت/پاسخ به نظرات و آمار زنده در این نسخه فعال نیست. برای این قابلیت‌ها باید API رسمی یا روش مجاز و مستند روبینو در دسترس باشد. رمز عبور، OTP، کوکی نشست یا توکن محرمانه را در مخزن عمومی قرار ندهید.
