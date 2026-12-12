@@ -1,4 +1,7 @@
-from fastapi import FastAPI, Form
+from fastapi import FastAPI, Form, Depends, HTTPException, status
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+import os
+import secrets
 from fastapi.responses import HTMLResponse, RedirectResponse
 from pathlib import Path
 import sqlite3
@@ -6,7 +9,23 @@ from datetime import datetime
 
 ROOT = Path(__file__).parent
 DB = ROOT / "rubino_pro.db"
-app = FastAPI(title="Rubino PRO")
+security = HTTPBasic()
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
+
+def require_admin(credentials: HTTPBasicCredentials = Depends(security)):
+    if not ADMIN_PASSWORD:
+        raise HTTPException(status_code=503, detail="Admin password is not configured")
+    user_ok = secrets.compare_digest(credentials.username, ADMIN_USERNAME)
+    pass_ok = secrets.compare_digest(credentials.password, ADMIN_PASSWORD)
+    if not (user_ok and pass_ok):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="نام کاربری یا رمز عبور اشتباه است",
+            headers={"WWW-Authenticate": "Basic"},
+        )
+
+app = FastAPI(title="Rubino PRO", dependencies=[Depends(require_admin)])
 
 def connect():
     c = sqlite3.connect(DB)
